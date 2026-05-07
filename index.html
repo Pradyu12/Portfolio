@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRADYUMNA_SK // SECURE_NODE_ROOT</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --neon: #00ff41;
+            --dark-bg: #050505;
+            --panel-bg: #0d0d0d;
+            --text-gray: #888;
+            --cyan: #00f3ff;
+            --warning: #ff3e3e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Fira Code', 'Courier New', monospace;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--neon);
+            overflow-x: hidden;
+        }
+
+        /* CRT/Scanline Overlay */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            z-index: 9999;
+            background-size: 100% 3px, 3px 100%;
+            pointer-events: none;
+        }
+
+        nav {
+            border-bottom: 1px solid var(--neon);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 5, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo { font-weight: bold; letter-spacing: 2px; color: #fff; }
+        .logo span { color: var(--neon); }
+
+        .nav-links a {
+            color: var(--neon);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover { color: #fff; text-shadow: 0 0 8px var(--neon); }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 10%;
+            text-align: center;
+            background: radial-gradient(circle at center, #111 0%, #050505 100%);
+        }
+
+        .glitch-wrapper {
+            position: relative;
+        }
+
+        .terminal-text {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 2px 2px var(--warning), -2px -2px var(--cyan);
+            border-right: 3px solid var(--neon);
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3s steps(30, end), blink .8s infinite;
+        }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink { 50% { border-color: transparent } }
+
+        .hero p {
+            margin-top: 15px;
+            color: var(--cyan);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* SECTIONS */
+        section { padding: 100px 10%; }
+        h2 {
+            font-size: 1.8rem;
+            border-bottom: 1px solid var(--neon);
+            display: inline-block;
+            margin-bottom: 50px;
+            padding-right: 50px;
+            text-transform: uppercase;
+        }
+
+        /* ACADEMICS TIMELINE */
+        .timeline { border-left: 1px solid #222; }
+        .timeline-item {
+            padding: 0 0 40px 30px;
+            position: relative;
+        }
+        .timeline-item::before {
+            content: "";
+            width: 12px; height: 12px;
+            background: var(--neon);
+            position: absolute;
+            left: -6.5px; top: 5px;
+            box-shadow: 0 0 10px var(--neon);
+        }
+        .timeline-item h3 { color: #fff; font-size: 1.3rem; }
+        .timeline-item span { color: var(--cyan); font-size: 0.9rem; }
+
+        /* SKILLS ARSENAL */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+        .skill-card {
+            background: var(--panel-bg);
+            border: 1px solid #1a1a1a;
+            padding: 25px;
+            text-align: center;
+            transition: 0.4s;
+        }
+        .skill-card:hover {
+            border-color: var(--cyan);
+            background: #111;
+            transform: translateY(-10px);
+        }
+        .skill-card i { font-size: 2.2rem; color: var(--cyan); margin-bottom: 15px; }
+
+        /* PROJECT ASSETS */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        .project-card {
+            background: var(--panel-bg);
+            border: 1px solid #222;
+            padding: 30px;
+            position: relative;
+            transition: 0.3s;
+        }
+        .project-card:hover { border-color: var(--neon); background: #000; }
+        .project-card::before {
+            content: "[ STACK: NODE_JS ]";
+            position: absolute; top: 10px; right: 10px;
+            font-size: 0.6rem; color: var(--text-gray);
+        }
+        .project-card h3 { color: #fff; margin-bottom: 15px; letter-spacing: 1px; }
+        .project-card p { color: var(--text-gray); font-size: 0.9rem; line-height: 1.6; }
+
+        /* CONTACT UPLINK */
+        .uplink-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: var(--panel-bg);
+            padding: 50px;
+            border: 1px solid #222;
+        }
+        .info-row { margin-bottom: 20px; font-size: 1.1rem; }
+        .info-row i { color: var(--cyan); margin-right: 15px; width: 20px; }
+
+        footer {
+            padding: 50px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #444;
+            border-top: 1px solid #111;
+        }
+
+        @media (max-width: 768px) {
+            .terminal-text { font-size: 1.6rem; }
+            .uplink-box { grid-template-columns: 1fr; padding: 25px; }
+            nav { padding: 1rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">PRADYUMNA<span>_SK_V5.0</span></div>
+        <div class="nav-links">
+            <a href="#about">// IDENTITY</a>
+            <a href="#skills">// ARSENAL</a>
+            <a href="#projects">// ASSETS</a>
+            <a href="#contact">// UPLINK</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="glitch-wrapper">
+            <div class="terminal-text">> ROOT@PRADYUMNA:~$ WHOAMI</div>
+        </div>
+        <p>Full-Stack Developer | Node.js Specialist | Cybersecurity Researcher</p>
+    </section>
+
+    <section id="about">
+        <h2>Academic_Logs</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>BCA (Final Year)</h3>
+                <span>Sapient College of Arts & Commerce, Mysore | 2023 - 2026</span>
+                <p style="margin-top: 10px; color: var(--text-gray);">Focusing on secure software lifecycles and backend database optimization.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Commerce (PCMC)</h3>
+                <span>Unique Public School, Ooty | 2021 - 2023</span>
+                <p style="margin-top: 10px; color: var(--text-gray);">Foundation in computer science and logical mathematics.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" style="background: #080808;">
+        <h2>Technical_Arsenal</h2>
+        <div class="skills-grid">
+            <div class="skill-card"><i class="fab fa-node-js"></i><br>Node.js</div>
+            <div class="skill-card"><i class="fas fa-database"></i><br>MySQL / SQL</div>
+            <div class="skill-card"><i class="fas fa-shield-virus"></i><br>Network Security</div>
+            <div class="skill-card"><i class="fab fa-python"></i><br>Python</div>
+            <div class="skill-card"><i class="fas fa-project-diagram"></i><br>Oracle APEX</div>
+            <div class="skill-card"><i class="fas fa-cube"></i><br>Blender 3D</div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Deployed_Assets</h2>
+        <div class="project-grid">
+            <div class="project-card" style="border-left: 4px solid var(--cyan);">
+                <h3>Hanuman Sports Portal</h3>
+                <p>Advanced E-commerce framework built with <strong>Node.js</strong> and <strong>MySQL</strong>. Features optimized inventory logic and secure backend processing.</p>
+            </div>
+            <div class="project-card" style="border-left: 4px solid var(--warning);">
+                <h3>WiFi Security Auditor</h3>
+                <p>Python-based research tool using <strong>PyWiFi</strong>. Designed for firewall component analysis and network vulnerability assessment.</p>
+            </div>
+            <div class="project-card" style="border-left: 4px solid var(--neon);">
+                <h3>Library Mgmt System</h3>
+                <p>Full-cycle application developed in <strong>Oracle APEX</strong>. Includes a custom star-rating review module and robust database schema.</p>
+            </div>
+            <div class="project-card">
+                <h3>Project Kalki</h3>
+                <p>Sudarshana Protocol: A stylized voice assistant and system dashboard featuring high-fidelity visuals and 3D rig integration.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Secure_Uplink</h2>
+        <div class="uplink-box">
+            <div class="contact-col">
+                <div class="info-row"><i class="fas fa-envelope"></i> pradyus431@gmail.com</div>
+                <div class="info-row"><i class="fas fa-phone"></i> +91 6364259806</div>
+                <div class="info-row"><i class="fas fa-map-marker-alt"></i> Hosapete, Karnataka, IN</div>
+            </div>
+            <div class="contact-col">
+                <div class="info-row"><i class="fab fa-github"></i> github.com/Pradyu12</div>
+                <div class="info-row"><i class="fab fa-linkedin"></i> linkedin.com/in/pradyumna-sk</div>
+                <div style="margin-top: 20px; color: var(--warning); font-size: 0.8rem;">[ STATUS: OPEN FOR INTERNSHIPS ]</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>SYSTEM_v5.0 // ENCRYPTION: AES-256 // &copy; 2026 PRADYUMNA SK</p>
+    </footer>
+
+</body>
+</html>
