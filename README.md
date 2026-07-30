@@ -1,0 +1,1 @@
+# Portfolio\n\nPersonal portfolio website built with HTML and CSS. Deployed via GitHub Pages.\n\n## Deployment\nHosted on GitHub Pages.
